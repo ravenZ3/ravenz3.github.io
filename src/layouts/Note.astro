@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import Contents from '../components/Contents.astro';
 import { noteUrl, readingMinutes, STAGE_LABEL, COLLECTION_LABEL } from '../lib/garden';
 import type { GardenNote, NoteRef, GardenCollection } from '../lib/garden';
 
@@ -78,13 +79,7 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= 4 && h.slug !== 'foo
       {toc.length > 0 && (
         <nav class="toc" aria-label="Contents">
           <p class="toc-label">Contents</p>
-          <ol>
-            {toc.map(h => (
-              <li class={`depth-${h.depth}`}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
+          <Contents headings={toc} />
         </nav>
       )}
     </aside>
@@ -102,6 +97,13 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= 4 && h.slug !== 'foo
           {tags && tags.length > 0 && tags.map(tag => <a class="link" href={`/tags/${tag}`}>{tag}</a>)}
         </div>
       </header>
+
+      {toc.length > 0 && (
+        <details class="toc toc-fold">
+          <summary class="toc-label">Contents</summary>
+          <Contents headings={toc} />
+        </details>
+      )}
 
       <div class:list={['prose', isDropCap && 'drop-cap']}>
         <slot />
@@ -146,6 +148,10 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= 4 && h.slug !== 'foo
     heads.forEach((h, i) => { if (h.offsetTop <= line) current = i; });
     tocLinks.forEach((a, i) => a.classList.toggle('is-active', !!heads[current] && decodeURIComponent(a.hash.slice(1)) === heads[current].id));
   }
+  // choosing a section folds the small-screen list away before the jump
+  const fold = document.querySelector<HTMLDetailsElement>('.toc-fold');
+  fold?.addEventListener('click', e => { if ((e.target as Element).closest('a')) fold.open = false; });
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 </script>
