@@ -3,8 +3,8 @@
 import NoteCards from './NoteCards.astro';
 import { getAllNotes, byNewest } from '../lib/garden';
 
-interface Props { heading?: 'h1' | 'h2' }
-const { heading: Heading = 'h2' } = Astro.props;
+interface Props { heading?: 'h1' | 'h2'; open?: string }
+const { heading: Heading = 'h2', open = '' } = Astro.props;
 
 const notes = (await getAllNotes()).filter(n => n.collection !== 'projects').sort(byNewest);
 const tabs = [
@@ -13,15 +13,16 @@ const tabs = [
   { kind: 'literary', label: 'Prose' },
   { kind: 'finance', label: 'Finance' },
 ].filter(t => notes.some(n => n.collection === t.kind));
+tabs.push({ kind: '', label: 'Everything' });
 ---
 <div class="bar">
   <Heading class="title" id="writing-title">Writing</Heading>
   <div class="tabs" role="group" aria-label="Show">
-    <button type="button" aria-pressed="true" data-kind="">Everything</button>
-    {tabs.map(t => <button type="button" aria-pressed="false" data-kind={t.kind}>{t.label}</button>)}
+    {tabs.map(t => <button type="button" aria-pressed={String(t.kind === open) as 'true' | 'false'} data-kind={t.kind}>{t.label}</button>)}
   </div>
 </div>
-<div id="writing-cards"><NoteCards notes={notes} /></div>
+<div id="writing-cards"><NoteCards notes={notes} only={open} /></div>
+<noscript><style is:inline>#writing-cards li[hidden] { display: list-item; } .tabs { display: none; }</style></noscript>
 
 <style>
   .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2.2rem; }

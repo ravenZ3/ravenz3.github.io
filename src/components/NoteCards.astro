@@ -2,12 +2,13 @@
 import { noteUrl, readingMinutes } from '../lib/garden';
 import type { GardenNote } from '../lib/garden';
 
-interface Props { notes: GardenNote[] }
-const { notes } = Astro.props;
+// `only` hides every other kind until a tab asks for it
+interface Props { notes: GardenNote[]; only?: string }
+const { notes, only = '' } = Astro.props;
 ---
 <ul class="cards">
   {notes.map(n => (
-    <li data-kind={n.collection}>
+    <li data-kind={n.collection} hidden={!!only && n.collection !== only}>
       <a href={noteUrl(n.collection, n.slug)}>
         <span class="text">
           <span class="name">{n.data.title.trim()}</span>
