@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    One look for the whole site: ink on tinted paper.
-   Gambetta for names and headings; Lora for sentences you read;
+   Gambetta for names and headings; Crimson Pro for sentences you read;
    Switzer for small things: menu, dates, labels, tables, captions;
    IBM Plex Mono for code. Red chalk marks what is active or hovered.
    Motion rule: subtle, once, then still.
@@ -23,7 +23,7 @@
   color-scheme: light;
 
   --head: 'Gambetta', Georgia, 'Times New Roman', serif;
-  --text: 'Lora Variable', Georgia, 'Times New Roman', serif;
+  --text: 'Crimson Pro Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -102,7 +102,7 @@ ul { list-style: none; }
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.lead { font-family: var(--text); max-width: 32em; margin-top: 1.1rem; color: var(--soft); text-wrap: pretty; }
+.lead { font-family: var(--text); font-size: 1.14rem; max-width: 32em; margin-top: 1.1rem; color: var(--soft); text-wrap: pretty; }
 .after { margin-top: 2.2rem; font-size: 0.92rem; color: var(--soft); }
 
 /* ── Reading ────────────────────────────────────────────────── */
@@ -121,7 +121,7 @@ ul { list-style: none; }
 .note-header { margin-bottom: 2.6rem; }
 .note-kicker { margin-bottom: 0.7rem; color: var(--sepia); font-size: 0.92rem; }
 .note-title { font: 400 clamp(2.3rem, 5vw, 3.7rem)/1.04 var(--head); letter-spacing: -0.03em; text-wrap: balance; }
-.note-description { font-family: var(--text); margin-top: 0.9rem; color: var(--soft); font-size: 1.06rem; text-wrap: pretty; }
+.note-description { font-family: var(--text); margin-top: 0.9rem; color: var(--soft); font-size: 1.2rem; line-height: 1.4; text-wrap: pretty; }
 .note-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 1.2rem; color: var(--soft); font-size: 0.85rem; }
 
 .toc { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; font-size: 0.82rem; line-height: 1.4; }
@@ -138,7 +138,7 @@ ul { list-style: none; }
 .note-links h2 { margin-bottom: 0.4rem; font: 400 1.4rem/1.2 var(--head); }
 .note-links li { padding: 0.2rem 0; }
 
-.prose { font: 400 1.04rem/1.72 var(--text); overflow-wrap: break-word; }
+.prose { font: 400 1.18rem/1.58 var(--text); overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.05em; }
 .prose h2, .prose h3, .prose h4 { scroll-margin-top: 1.5rem; font-family: var(--head); text-wrap: balance; }
 .prose h2 { margin-top: 1.9em; font-size: 1.75rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
@@ -178,12 +178,13 @@ ul { list-style: none; }
 .prose figure { margin: 1.9em 0; }
 .prose figure img { display: block; width: 100%; max-width: 620px; margin: 0 auto; mix-blend-mode: multiply; }
 .prose figcaption { margin-top: 0.7em; color: var(--soft); font: 0.82rem/1.5 var(--sans); text-align: center; }
+.prose.drop-cap > p:first-of-type { display: flow-root; } /* a one-line opening keeps its big letter to itself */
 .prose.drop-cap > p:first-of-type::first-letter {
   float: left;
-  margin: 0.07em 0.09em 0 0;
+  margin: 0.03em 0.08em 0 0;
   color: var(--sepia);
-  font-size: 4.1em;
-  line-height: 0.76;
+  font-size: 3.7em;
+  line-height: 0.72;
 }
 
 /* Footnotes stay at the end on small screens and move beside the text on wide ones */
@@ -191,7 +192,7 @@ ul { list-style: none; }
 .prose sup a { padding: 0 0.12em; color: var(--chalk); text-decoration: none; }
 .prose .footnotes { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
 .prose .footnotes.hide-on-wide { display: none; }
-.sidenote-item { font-family: var(--text); position: absolute; inset-inline: 0; color: var(--soft); font-size: 0.8rem; line-height: 1.5; overflow-wrap: break-word; }
+.sidenote-item { font-family: var(--text); position: absolute; inset-inline: 0; color: var(--soft); font-size: 0.91rem; line-height: 1.42; overflow-wrap: break-word; }
 .sidenote-num { margin-right: 0.35rem; color: var(--chalk); }
 
 /* ── Small screens and reduced motion ───────────────────────── */
