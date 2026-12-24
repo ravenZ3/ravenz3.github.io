@@ -76,7 +76,7 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
   [data-rnn] .say { min-height: 1.4em; margin: 0.9rem 0 0.7rem; font: 400 1.12rem/1.4 var(--head); text-align: center; text-wrap: balance; }
   [data-rnn] .say sub { font-size: 0.7em; line-height: 0; }
   [data-rnn] .ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 1.5rem; color: var(--soft); font: 0.89rem/1.5 var(--sans); }
-  [data-rnn] button { padding: 0.3rem 0; border: 0; border-bottom: 1px solid #a99f8a; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  [data-rnn] button { padding: 0.3rem 0; border: 0; border-bottom: 1px solid #bfae92; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   [data-rnn] button:hover { color: var(--chalk); border-color: currentColor; }
   [data-rnn] sub { line-height: 0; }
   [data-rnn] label { display: flex; align-items: center; gap: 0.8rem; }

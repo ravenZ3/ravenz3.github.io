@@ -13,13 +13,13 @@
 @font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
-  --paper: #e9ece3;
-  --card: #f3f4ed;
+  --paper: #faf6ee;
+  --card: #fffdf9;
   --ink: #2a2019;
   --soft: #5f5548;
   --sepia: #6b4a2f;
   --chalk: #a83f1a;
-  --line: #cdcebf;
+  --line: #e0d7c6;
   color-scheme: light;
 
   --head: 'Gambetta', Georgia, 'Times New Roman', serif;
@@ -54,7 +54,7 @@ main { flex: 1; }
 img { max-width: 100%; }
 a { color: inherit; }
 ul { list-style: none; }
-::selection { background: #d5cdb8; }
+::selection { background: #eddcb8; }
 :focus-visible { outline: 2px solid var(--chalk); outline-offset: 4px; border-radius: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 2; }
@@ -88,7 +88,7 @@ ul { list-style: none; }
 /* Quiet links: a pale underline that darkens on hover */
 .site-footer a, .link {
   text-decoration: underline;
-  text-decoration-color: #b9b6a5;
+  text-decoration-color: #c9bca5;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
   transition: color 0.15s, text-decoration-color 0.15s;
@@ -156,7 +156,7 @@ ul { list-style: none; }
 .prose h4 { margin-top: 1.5em; font-size: 1.13rem; font-weight: 500; color: var(--sepia); }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.6em; }
 .prose a {
-  text-decoration-color: #a99f8a;
+  text-decoration-color: #bfae92;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   transition: color 0.15s;
@@ -169,10 +169,10 @@ ul { list-style: none; }
 .prose li::marker { color: var(--sepia); }
 .prose blockquote { padding-left: 1.4rem; color: var(--sepia); font-style: italic; }
 .prose hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--line); }
-.prose code { padding: 0.08em 0.32em; border-radius: 3px; background: #dfe2d5; font: 0.8em/1.5 var(--mono); }
+.prose code { padding: 0.08em 0.32em; border-radius: 3px; background: #f1e9da; font: 0.8em/1.5 var(--mono); }
 .prose pre {
   padding: 1rem 1.15rem;
-  border: 1px solid #d9dacd;
+  border: 1px solid #e6ddcd;
   border-radius: 3px;
   background: var(--card) !important;
   font: 0.8rem/1.6 var(--mono);
