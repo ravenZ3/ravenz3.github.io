@@ -1,6 +1,8 @@
 // Two figures for the RNN note. Both run the same small RNN with fixed random weights:
 //   <div data-rnn="read">  the state is rewritten word by word; plays once, then stays still
 //   <div data-rnn="fade">  how much each later state still reacts to one early word
+import { svg, html, ink, clamp, ease, mix, gilt, still, GOLD, PALE } from './draw.js';
+
 const WORDS = 'the cats that we fed are asleep'.split(' ');
 const N = WORDS.length, H = 6, X = 4, SRC = 1;
 
@@ -38,53 +40,10 @@ function run(gamma) {
   return { states, left };
 }
 
-// ---- drawing helpers ----
-const css = getComputedStyle(document.documentElement);
-const ink = n => css.getPropertyValue('--' + n).trim();
-const GOLD = '#8a5a14', PALE = '#d9b36a';
-const GILT = [[74, 42, 20], [128, 78, 26], [178, 120, 36], [214, 160, 62]]; // umber to gold, across the threads
-const svg = (name, attrs, parent, text) => {
-  const e = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (text != null) e.textContent = text;
-  parent?.append(e);
-  return e;
-};
-const html = (name, cls, parent, text) => {
-  const e = document.createElement(name);
-  if (cls) e.className = cls;
-  if (text != null) e.textContent = text;
-  parent.append(e);
-  return e;
-};
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
-const mix = (a, b, t) => a + (b - a) * t;
 const shade = v => {
   const t = Math.min(1, Math.abs(v) * 1.1), to = v < 0 ? [66, 38, 20] : [201, 140, 36];
   return `rgb(${[250, 243, 228].map((c, i) => Math.round(mix(c, to[i], t)))})`;
 };
-const gilt = t => {
-  const u = clamp(t) * (GILT.length - 1), i = Math.min(GILT.length - 2, Math.floor(u));
-  return `rgb(${GILT[i].map((c, k) => Math.round(mix(c, GILT[i + 1][k], u - i)))})`;
-};
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-document.head.append(Object.assign(document.createElement('style'), { textContent: `
-  [data-rnn] svg { display: block; width: 100%; overflow: visible; }
-  [data-rnn] text { font-family: var(--head); fill: var(--ink); }
-  [data-rnn] .say { min-height: 1.4em; margin: 0.9rem 0 0.7rem; font: 400 1.12rem/1.4 var(--head); text-align: center; text-wrap: balance; }
-  [data-rnn] .say sub { font-size: 0.7em; line-height: 0; }
-  [data-rnn] .ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 1.5rem; color: var(--soft); font: 0.89rem/1.5 var(--sans); }
-  [data-rnn] button { padding: 0.3rem 0; border: 0; border-bottom: 1px solid #bfae92; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-  [data-rnn] button:hover { color: var(--chalk); border-color: currentColor; }
-  [data-rnn] sub { line-height: 0; }
-  [data-rnn] label { display: flex; align-items: center; gap: 0.8rem; }
-  [data-rnn] input { width: min(15rem, 40vw); accent-color: #8a5a14; }
-  @media (max-width: 640px) { [data-rnn] .say { min-height: 2.8em; } }
-  [data-rnn] label span { white-space: nowrap; }
-  [data-rnn] output { min-width: 2.2em; color: var(--ink); font-variant-numeric: tabular-nums; }
-` }));
 
 // ---- figure 1: reading ----
 function read(root) {
@@ -262,4 +221,4 @@ function fade(root) {
   }, { threshold: 0.6 }).observe(s);
 }
 
-document.querySelectorAll('[data-rnn]').forEach(e => (e.dataset.rnn === 'fade' ? fade : read)(e));
+document.querySelectorAll('[data-rnn]').forEach(e => (e.classList.add('live'), e.dataset.rnn === 'fade' ? fade : read)(e));

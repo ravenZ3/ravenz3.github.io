@@ -28,6 +28,8 @@ The right-context representation is without any knowledge of 'animal' and the le
 
 In BERT's self-attention, when building the representation for "it", the model attends to "animal" and "tired" simultaneously in the same attention computation. It can learn: "when I see 'tired' on the right AND 'animal' on the left, 'it' = animal." That joint reasoning in a single pass is what makes it truly bidirectional, not just bi-directional-then-glued.[^2]
 
+<figure><div data-bert="it"></div><figcaption>What “it” can draw on in each model. Which words it can see is exact. How many threads each word gets is drawn by hand to show the idea, not taken from a trained model.</figcaption></figure>
+
 ### Why not just remove GPT's mask?
 
 Why can we not use a single model that sees everything at once? Simply remove the causal masking so every token can attend to every other token, and train it to predict the next word:
@@ -41,6 +43,9 @@ A subtle problem arises: during pre-training, the model only sees `[MASK]` token
 - **80%** are replaced with `[MASK]`
 - **10%** are replaced with a **random word**
 - **10%** are left **unchanged**
+
+<figure><div data-bert="mask"></div><figcaption>15% of the words are chosen at random, then each one gets its own 80-10-10 draw. The model has to predict the original word at every coloured spot.</figcaption></figure>
+<script type="module" src="/figures/bert.js"></script>
 
 This forces the model to maintain a high-quality representation for *every* word, because any word might have been a "hidden" target. The model can't just ignore the non-mask tokens anymore.
 
