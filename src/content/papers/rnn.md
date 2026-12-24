@@ -34,7 +34,7 @@ As quoted in Goodfellow et al; a rnn fundamentally is an unfolded computational 
 To make 'unfolding' a lot clearer, we take the temporal loop and construct it into a standard Directed Acyclic Graph (DAG). The fundamental necessity for backpropagation to work is an explicit path from input to output.
 
 <figure class="rnn-diagram">
-<img src="/images/papers/rnn-unfolded.png" alt="Hand-drawn diagram of an RNN unfolded across time steps, showing hidden states h0...ht+1, inputs x1...xt+1, outputs y1...yt+1, and shared recurrent weights" />
+<img src="/images/papers/rnn-unfolded-notes.png" alt="Hand-drawn diagram of an RNN unfolded across time steps, showing hidden states h0...ht+1, inputs x1...xt+1, outputs y1...yt+1, and shared recurrent weights. Notes in brown and red ink mark the same three weights, Wxh, Whh and Why, at every step." />
 </figure>
 
 The parameter $h_t$ is the model's running summary of everything it has seen so far. Because $h_t$ is a function of the current input $x_t$ and the previous hidden state $h_{t-1}$, expanding it recursively reveals that $h_1$ encodes $x_1$, $h_2$ encodes $(x_1, x_2)$, and $h_t$ encodes the entire sequence history $(x_1, x_2, \dots, x_t)$.
