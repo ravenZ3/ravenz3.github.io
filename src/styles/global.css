@@ -1,6 +1,7 @@
 /* ---------------------------------------------------------------
    One look for the whole site: ink on tinted paper.
-   Gambetta for names and headings; Lora for everything you read;
+   Gambetta for names and headings; Lora for sentences you read;
+   Switzer for small things: menu, dates, labels, tables, captions;
    IBM Plex Mono for code. Red chalk marks what is active or hovered.
    Motion rule: subtle, once, then still.
 --------------------------------------------------------------- */
@@ -8,6 +9,8 @@
 /* Font files come from scripts/fonts.mjs */
 @font-face { font-family: 'Gambetta'; src: url('/fonts/gambetta-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Gambetta'; src: url('/fonts/gambetta-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('/fonts/switzer-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
   --paper: #e9ece3;
@@ -21,6 +24,7 @@
 
   --head: 'Gambetta', Georgia, 'Times New Roman', serif;
   --text: 'Lora Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --pad: clamp(1.2rem, 7vw, 6.7rem);
@@ -42,7 +46,7 @@ body {
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--text);
+  font-family: var(--sans);
   line-height: 1.55;
   overflow-x: hidden;
 }
@@ -98,7 +102,7 @@ ul { list-style: none; }
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.lead { max-width: 32em; margin-top: 1.1rem; color: var(--soft); text-wrap: pretty; }
+.lead { font-family: var(--text); max-width: 32em; margin-top: 1.1rem; color: var(--soft); text-wrap: pretty; }
 .after { margin-top: 2.2rem; font-size: 0.92rem; color: var(--soft); }
 
 /* ── Reading ────────────────────────────────────────────────── */
@@ -117,7 +121,7 @@ ul { list-style: none; }
 .note-header { margin-bottom: 2.6rem; }
 .note-kicker { margin-bottom: 0.7rem; color: var(--sepia); font-size: 0.92rem; }
 .note-title { font: 400 clamp(2.3rem, 5vw, 3.7rem)/1.04 var(--head); letter-spacing: -0.03em; text-wrap: balance; }
-.note-description { margin-top: 0.9rem; color: var(--soft); font-size: 1.06rem; text-wrap: pretty; }
+.note-description { font-family: var(--text); margin-top: 0.9rem; color: var(--soft); font-size: 1.06rem; text-wrap: pretty; }
 .note-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 1.2rem; color: var(--soft); font-size: 0.85rem; }
 
 .toc { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; font-size: 0.82rem; line-height: 1.4; }
@@ -166,14 +170,14 @@ ul { list-style: none; }
 }
 .prose pre code { padding: 0; background: none; font-size: inherit; }
 .prose img { height: auto; }
-.prose table { display: block; width: 100%; border-collapse: collapse; overflow-x: auto; font: 0.88rem/1.5 var(--text); }
+.prose table { display: block; width: 100%; border-collapse: collapse; overflow-x: auto; font: 0.88rem/1.5 var(--sans); }
 .prose th, .prose td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .prose th { font-weight: 500; }
 .prose .katex { font-size: 1.05em; }
 .prose .katex-display { padding: 0.2em 0; overflow-x: auto; overflow-y: hidden; }
 .prose figure { margin: 1.9em 0; }
 .prose figure img { display: block; width: 100%; max-width: 620px; margin: 0 auto; mix-blend-mode: multiply; }
-.prose figcaption { margin-top: 0.7em; color: var(--soft); font: 0.82rem/1.5 var(--text); text-align: center; }
+.prose figcaption { margin-top: 0.7em; color: var(--soft); font: 0.82rem/1.5 var(--sans); text-align: center; }
 .prose.drop-cap > p:first-of-type::first-letter {
   float: left;
   margin: 0.07em 0.09em 0 0;
@@ -187,7 +191,7 @@ ul { list-style: none; }
 .prose sup a { padding: 0 0.12em; color: var(--chalk); text-decoration: none; }
 .prose .footnotes { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
 .prose .footnotes.hide-on-wide { display: none; }
-.sidenote-item { position: absolute; inset-inline: 0; color: var(--soft); font-size: 0.8rem; line-height: 1.5; overflow-wrap: break-word; }
+.sidenote-item { font-family: var(--text); position: absolute; inset-inline: 0; color: var(--soft); font-size: 0.8rem; line-height: 1.5; overflow-wrap: break-word; }
 .sidenote-num { margin-right: 0.35rem; color: var(--chalk); }
 
 /* ── Small screens and reduced motion ───────────────────────── */

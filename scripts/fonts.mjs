@@ -1,4 +1,4 @@
-// Fetches Gambetta from Fontshare before each build, so the site serves them itself.
+// Fetches Gambetta and Switzer from Fontshare before each build, so the site serves them itself.
 // The ITF Free Font License allows self-hosting but not sharing the files through a repository,
 // so public/fonts is git-ignored.
 import { existsSync } from 'node:fs';
@@ -7,6 +7,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const FONTS = [
   ['gambetta', '400', 'gambetta-400'],
   ['gambetta', '500', 'gambetta-500'],
+  ['switzer', '400', 'switzer-400'],
+  ['switzer', '500', 'switzer-500'],
 ];
 const dir = new URL('../public/fonts/', import.meta.url);
 await mkdir(dir, { recursive: true });
