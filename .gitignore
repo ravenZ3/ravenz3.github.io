@@ -6,3 +6,6 @@ node_modules/
 _site/
 .jekyll-cache/
 .sass-cache/
+
+# fetched at build time, see scripts/fonts.mjs
+public/fonts/
