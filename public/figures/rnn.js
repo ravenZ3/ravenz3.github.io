@@ -41,8 +41,8 @@ function run(gamma) {
 // ---- drawing helpers ----
 const css = getComputedStyle(document.documentElement);
 const ink = n => css.getPropertyValue('--' + n).trim();
-const BLUE = '#2563c9', CORAL = '#ee7650';
-const WING = [[118, 84, 200], [44, 99, 212], [38, 152, 222], [36, 178, 168]]; // violet to teal, across the threads
+const GOLD = '#8a5a14', PALE = '#d9b36a';
+const GILT = [[74, 42, 20], [128, 78, 26], [178, 120, 36], [214, 160, 62]]; // umber to gold, across the threads
 const svg = (name, attrs, parent, text) => {
   const e = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -61,12 +61,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 const mix = (a, b, t) => a + (b - a) * t;
 const shade = v => {
-  const t = Math.min(1, Math.abs(v) * 1.1), to = v < 0 ? [238, 112, 74] : [36, 104, 214];
+  const t = Math.min(1, Math.abs(v) * 1.1), to = v < 0 ? [66, 38, 20] : [201, 140, 36];
   return `rgb(${[250, 243, 228].map((c, i) => Math.round(mix(c, to[i], t)))})`;
 };
-const wing = t => {
-  const u = clamp(t) * (WING.length - 1), i = Math.min(WING.length - 2, Math.floor(u));
-  return `rgb(${WING[i].map((c, k) => Math.round(mix(c, WING[i + 1][k], u - i)))})`;
+const gilt = t => {
+  const u = clamp(t) * (GILT.length - 1), i = Math.min(GILT.length - 2, Math.floor(u));
+  return `rgb(${GILT[i].map((c, k) => Math.round(mix(c, GILT[i + 1][k], u - i)))})`;
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -80,7 +80,7 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
   [data-rnn] button:hover { color: var(--chalk); border-color: currentColor; }
   [data-rnn] sub { line-height: 0; }
   [data-rnn] label { display: flex; align-items: center; gap: 0.8rem; }
-  [data-rnn] input { width: min(15rem, 40vw); accent-color: var(--sepia); }
+  [data-rnn] input { width: min(15rem, 40vw); accent-color: #8a5a14; }
   @media (max-width: 640px) { [data-rnn] .say { min-height: 2.8em; } }
   [data-rnn] label span { white-space: nowrap; }
   [data-rnn] output { min-width: 2.2em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -127,7 +127,7 @@ function read(root) {
       c.word.style.opacity = c.x.style.opacity = seen ? 1 : 0.3;
       c.box.style.opacity = seen ? 1 : 0.35;
       const busy = now && q > 0.3 && q < 0.75;
-      c.box.setAttribute('stroke-width', busy ? 2.2 : 1.2); c.box.setAttribute('stroke', busy ? BLUE : ink('sepia'));
+      c.box.setAttribute('stroke-width', busy ? 2.2 : 1.2); c.box.setAttribute('stroke', busy ? GOLD : ink('sepia'));
       for (const line of [c.link, c.stem]) line?.setAttribute('stroke-dashoffset', k < i ? 0 : now ? 1 - go : 1);
       c.h.cells.forEach((r, n) => { // each number is rewritten a moment after the one above it
         const t = k < i ? 1 : now ? ease((q - 0.38 - n * 0.03) / 0.2) : 0;
@@ -198,7 +198,7 @@ function fade(root) {
       svg('path', { d: `M${at(i)} ${base}V${wy - 22}`, stroke: ink('sepia'), 'stroke-width': 1.2, opacity: 0.55 }, s);
       svg('rect', { x: at(i) - bw / 2, y: mid - bh / 2, width: bw, height: bh, rx: 3, fill: ink('card'), stroke: ink('sepia'), 'stroke-width': 1.2 }, s);
       const t = svg('text', { x: at(i), y: wy, 'text-anchor': 'middle', 'font-size': Math.min(21, gap * 0.29) }, s, word);
-      if (i === SRC) t.style.fill = BLUE;
+      if (i === SRC) t.style.fill = GOLD;
     });
 
     // 40 threads are 100%. Extra ones join when the reaction grows, the outermost peel off when it shrinks
@@ -211,7 +211,7 @@ function fade(root) {
       return `url(#${id}g${made})`;
     };
     for (let k = 0; k < most; k++) {
-      const off = (k % 2 ? 1 : -1) * (Math.floor(k / 2) + 0.5) * pitch, color = wing(0.5 + off / full);
+      const off = (k % 2 ? 1 : -1) * (Math.floor(k / 2) + 0.5) * pitch, color = gilt(0.5 + off / full);
       const y = i => mid + off + Math.sin(i * 1.7 + k * 0.35) * pitch * 0.5; // a little slack, so they read as threads
       let d = '';
       if (k < count(SRC)) d = `M${x0 + off * 0.12} ${y0}C${x0 + off * 0.12} ${mid + bh * 0.3} ${x0 + gap * 0.02} ${y(SRC)} ${x0 + gap * 0.45} ${y(SRC)}`;
@@ -223,7 +223,7 @@ function fade(root) {
         else {
           if (d) { svg('path', { d, stroke: color }, g); d = ''; }
           const out = mid + Math.sign(off) * (Math.abs(off) + 9 + (k * 7 % 11));
-          if (here) svg('path', { d: `M${a} ${y(i)}C${m} ${y(i)} ${m} ${out} ${b} ${out + Math.sign(off) * 5}`, stroke: blend(i, a, [[0, color, 1], [0.35, CORAL, 0.95], [0.6, '#f6b04e', 0.6], [1, '#f6b04e', 0]]) }, g);
+          if (here) svg('path', { d: `M${a} ${y(i)}C${m} ${y(i)} ${m} ${out} ${b} ${out + Math.sign(off) * 5}`, stroke: blend(i, a, [[0, color, 1], [0.4, PALE, 0.9], [1, PALE, 0]]) }, g);
           if (next) svg('path', { d: `M${a} ${mid + off * 0.6}C${m} ${mid + off * 0.6} ${m} ${y(i + 1)} ${b} ${y(i + 1)}`, stroke: blend(i, a, [[0, color, 0], [0.8, color, 1]]) }, g);
         }
       }
@@ -242,7 +242,7 @@ function fade(root) {
     left.forEach((v, i) => {
       if (i < SRC) return;
       const t = svg('text', { x: at(i), y: wy + 28, 'text-anchor': 'middle', 'font-size': Math.min(17, gap * 0.26) }, s, `${v < 0.01 ? (v * 100).toFixed(1) : Math.round(v * 100)}%`);
-      t.style.fill = BLUE; t.style.opacity = clamp((grown * (N - SRC) - (i - SRC)) * 2);
+      t.style.fill = GOLD; t.style.opacity = clamp((grown * (N - SRC) - (i - SRC)) * 2);
     });
     out.textContent = gamma.toFixed(2);
     const pc = v => v < 0.01 ? (v * 100).toFixed(1) : Math.round(v * 100), are = left[5];

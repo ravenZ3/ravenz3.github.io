@@ -47,7 +47,7 @@ $$
 
 <figure>
 <div data-rnn="read"></div>
-<figcaption>A small RNN reading a sentence. Blue is positive, orange is negative. The weights are random and the same at every step.</figcaption>
+<figcaption>A small RNN reading a sentence. Gold is positive, dark brown is negative. The weights are random and the same at every step.</figcaption>
 </figure>
 
 This new hidden state $h_t$ is passed forward to the next iteration step. If we want a prediction at step $t$, we pass $h_t$ through an output layer:
