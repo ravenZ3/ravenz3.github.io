@@ -66,7 +66,8 @@ function it(root) {
     });
     const points = [ANIMAL, ROAD].map(i => {
       const h = Math.abs(at[i] - at[IT]) * (tall ? 0.2 : 0.2) + 14;
-      return svg('path', { d: `M${B(at[IT], 0)}C${B(at[IT], h)} ${B(at[i], h)} ${B(at[i], 0)}`, fill: 'none', stroke: i === ANIMAL ? UMBER : AMBER, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' }, s);
+      const head = `M${B(at[i] - 4.5, 6)}L${B(at[i], 0)}L${B(at[i] + 4.5, 6)}`; // a small open arrowhead on the word it means
+      return svg('path', { d: `M${B(at[IT], 0)}C${B(at[IT], h)} ${B(at[i], h)} ${B(at[i], 0)}${head}`, fill: 'none', stroke: i === ANIMAL ? UMBER : AMBER, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s);
     });
     const seam = svg('path', { d: `M${P(at[IT], -1)}L${P(at[IT], 30)}`, stroke: ink('chalk'), 'stroke-width': 1.4 }, s);
     const ask = svg('text', { 'font-size': 20, 'text-anchor': 'middle', ...(tall ? { x: edge - Math.max(...wide) - 12, y: at[IT] + 24 } : { x: at[IT] + 16, y: edge + 48 }) }, s, '?');
@@ -86,7 +87,7 @@ function it(root) {
       l.e.style.opacity = on; if (!on) continue;
       l.e.setAttribute('d', l.d(split)); l.e.setAttribute('stroke', tint(l.i)); l.e.setAttribute('stroke-dashoffset', 1 - grown);
     }
-    [animal, road].forEach((v, i) => { points[i].style.opacity = grown * (v < 0.02 ? 0 : 0.35 + 0.65 * v); points[i].setAttribute('stroke-width', 1 + 1.6 * v); });
+    [animal, road].forEach((v, i) => { points[i].style.opacity = grown * (v < 0.02 ? 0 : 0.35 + 0.65 * v); points[i].setAttribute('stroke-width', 0.8 + 0.9 * v); });
     seam.style.opacity = split * grown; ask.style.opacity = open * grown;
     const line = mode === 0 ? `“it” is built before “${end}” is read. The animal or the road? It can’t tell.`
       : mode === 1 ? `Two halves, glued. Neither one saw both “${end}” and “animal”.`
@@ -130,7 +131,7 @@ const KINDS = ['mask', 'swap', 'keep'];
 
 function mask(root) {
   document.head.append(Object.assign(document.createElement('style'), { textContent: `
-    .live .passage { margin: 0; font: 400 1.18rem/2 var(--text); text-align: left; }
+    .live .passage { margin: 0; font: 400 1.1rem/2 var(--text); text-align: left; }
     .live .passage span { transition: color 0.4s, background-color 0.4s; border-radius: 4px; }
     .live .mask { padding: 0.16em 0.4em; background: #8a5a14; color: #fffdf9; font: 0.72em/1 var(--mono); }
     .live .swap { padding: 0.1em 0.3em; background: #4a2a14; color: #fffdf9; }
