@@ -17,13 +17,13 @@
 /* ── Tokens ─────────────────────────────────────────────────── */
 :root {
   --bg: #000000;
-  --surface: #0f0f10;
-  --surface2: #1c1c1f;
-  --text: #ececec;
-  --muted: #a1a1a6;
-  --faint: #66666c;
-  --border: #26262a;
-  --code-bg: #0f0f10;
+  --surface: #141416;
+  --surface2: #222226;
+  --text: #f4f4f5;
+  --muted: #dcdce0;
+  --faint: #96969d;
+  --border: #2e2e33;
+  --code-bg: #141416;
   --selection: #3a3a40;
   color-scheme: dark;
 
@@ -147,6 +147,27 @@ a { color: inherit; }
   transition: color 0.15s, border-color 0.15s;
 }
 .nav-theme:hover { color: var(--text); border-color: var(--muted); }
+.nav-theme { position: relative; }
+.nav-theme::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  white-space: nowrap;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  opacity: 0;
+  transform: translateY(-2px);
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.nav-theme:hover::after, .nav-theme:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: none) { .nav-theme::after { display: none; } }
 .nav-theme svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
 .nav-theme .icon-sun { display: block; }
 .nav-theme .icon-moon { display: none; }

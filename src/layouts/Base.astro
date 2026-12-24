@@ -98,7 +98,7 @@ const navItems = [
         ))}
         <a href="https://github.com/ravenZ3" target="_blank" rel="noopener">GitHub</a>
       </nav>
-      <button class="nav-theme" id="nav-theme" type="button" aria-label="Switch light or dark theme">
+      <button class="nav-theme" id="nav-theme" type="button" aria-label="Switch theme" data-tip="Brightness setting: 10%. Raise it?">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -108,13 +108,23 @@ const navItems = [
     (function () {
       var btn = document.getElementById('nav-theme');
       if (!btn) return;
-      btn.addEventListener('click', function () {
-        var root = document.documentElement;
-        var cur = root.getAttribute('data-theme') ||
+      var root = document.documentElement;
+      function current() {
+        return root.getAttribute('data-theme') ||
           (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        var next = cur === 'dark' ? 'light' : 'dark';
+      }
+      // TARS-style tooltip: the setting reads like one of his dials.
+      function label() {
+        var dark = current() === 'dark';
+        btn.setAttribute('data-tip', dark ? 'Brightness setting: 10%. Raise it?' : 'Brightness setting: 100%. Lower it?');
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      label();
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('rz-theme', next); } catch (e) {}
+        label();
       });
     })();
   </script>
