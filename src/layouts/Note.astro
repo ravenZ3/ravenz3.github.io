@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { noteUrl, STAGE_LABEL, COLLECTION_LABEL } from '../lib/garden';
+import { noteUrl, readingMinutes, STAGE_LABEL, COLLECTION_LABEL } from '../lib/garden';
 import type { GardenNote, NoteRef, GardenCollection } from '../lib/garden';
 
 interface Heading {
@@ -53,28 +53,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-// Build numbered TOC — h2, h3, h4
-interface TocItem { heading: Heading; label: string; }
-const tocItems: TocItem[] = [];
-let h2Count = 0;
-let h3Count = 0;
-let h4Count = 0;
-
-for (const h of headings.filter(h => h.slug !== 'footnote-label')) {
-  if (h.depth === 2) {
-    h2Count++;
-    h3Count = 0;
-    h4Count = 0;
-    tocItems.push({ heading: h, label: `${h2Count}` });
-  } else if (h.depth === 3) {
-    h3Count++;
-    h4Count = 0;
-    tocItems.push({ heading: h, label: `${h2Count}.${h3Count}` });
-  } else if (h.depth === 4) {
-    h4Count++;
-    tocItems.push({ heading: h, label: `${h2Count}.${h3Count}.${h4Count}` });
-  }
-}
+const toc = headings.filter(h => h.depth >= 2 && h.depth <= 4 && h.slug !== 'footnote-label');
 ---
 <Base
   title={title}
@@ -89,18 +68,20 @@ for (const h of headings.filter(h => h.slug !== 'footnote-label')) {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
   </Fragment>
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
   <div class="note">
     <aside class="note-toc">
-      {tocItems.length > 0 && (
+      {toc.length > 0 && (
         <nav class="toc" aria-label="Contents">
           <p class="toc-label">Contents</p>
           <ol>
-            {tocItems.map(item => (
-              <li class={`depth-${item.heading.depth}`}>
-                <a href={`#${item.heading.slug}`}>{item.heading.text}</a>
+            {toc.map(h => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
               </li>
             ))}
           </ol>
@@ -110,14 +91,15 @@ for (const h of headings.filter(h => h.slug !== 'footnote-label')) {
 
     <article class="note-main">
       <header class="note-header">
-        <p class="note-kicker"><a href={`/${note.collection}`}>{COLLECTION_LABEL[note.collection]}</a></p>
+        <p class="note-kicker"><a class="link" href={`/${note.collection}`}>{COLLECTION_LABEL[note.collection]}</a></p>
         <h1 class="note-title">{title}</h1>
         {description && <p class="note-description">{description}</p>}
         <div class="note-meta">
           {dateStr && <time datetime={dateStr}>{fmt(date)}</time>}
           {modifiedStr && modifiedStr !== dateStr && <span>Updated {fmt(modified)}</span>}
+          <span>{readingMinutes(note.body)} min read</span>
           <span title="How finished this note is">{STAGE_LABEL[stage]}</span>
-          {tags && tags.length > 0 && tags.map(tag => <a href={`/tags/${tag}`}>#{tag}</a>)}
+          {tags && tags.length > 0 && tags.map(tag => <a class="link" href={`/tags/${tag}`}>{tag}</a>)}
         </div>
       </header>
 
@@ -130,13 +112,13 @@ for (const h of headings.filter(h => h.slug !== 'footnote-label')) {
           <h2 id="linked-from">Linked from</h2>
           <ul>
             {backlinks.map(link => (
-              <li><a href={noteUrl(link.collection as GardenCollection, link.slug)}>{link.title}</a></li>
+              <li><a class="link" href={noteUrl(link.collection as GardenCollection, link.slug)}>{link.title}</a></li>
             ))}
           </ul>
         </section>
       )}
 
-      <p class="note-back"><a href={`/${note.collection}`}>All {COLLECTION_LABEL[note.collection].toLowerCase()}</a></p>
+      <p class="after"><a class="link" href={`/${note.collection}`}>All {COLLECTION_LABEL[note.collection].toLowerCase()}</a></p>
     </article>
 
     <aside class="note-side">
@@ -162,7 +144,7 @@ for (const h of headings.filter(h => h.slug !== 'footnote-label')) {
     const line = window.scrollY + window.innerHeight * 0.25;
     let current = -1;
     heads.forEach((h, i) => { if (h.offsetTop <= line) current = i; });
-    tocLinks.forEach((a, i) => a.classList.toggle('is-active', heads[current] && a.hash.slice(1) === heads[current].id));
+    tocLinks.forEach((a, i) => a.classList.toggle('is-active', !!heads[current] && decodeURIComponent(a.hash.slice(1)) === heads[current].id));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

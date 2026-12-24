@@ -9,15 +9,17 @@ const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 ---
 <Base title="Tags" description={`Notes by Ramjan Khandelwal grouped by ${tags.length} topics.`} activeNav="writing">
   <div class="page">
-    <h1 class="page-title">Tags</h1>
-    <p class="page-lead">Every note, grouped by topic.</p>
-    <ul class="rows">
+    <h1 class="title">Tags</h1>
+    <p class="lead">Every note, grouped by topic.</p>
+    <ul class="tags">
       {tags.map(([tag, count]) => (
-        <li class="row">
-          <a class="row-title" href={`/tags/${tag}`}>#{tag}</a>
-          <span class="row-meta">{count} {count === 1 ? 'note' : 'notes'}</span>
-        </li>
+        <li><a class="link" href={`/tags/${tag}`}>{tag}</a> <span>{count}</span></li>
       ))}
     </ul>
   </div>
 </Base>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.7rem 1.9rem; max-width: 52rem; margin-top: 2.4rem; font: 400 1.35rem/1.3 var(--serif); }
+  span { color: var(--soft); font: 0.8rem var(--sans); }
+</style>

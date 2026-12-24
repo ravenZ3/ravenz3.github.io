@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="About" description="Ramjan Khandelwal: building systems, thinking across domains." activeNav="about">
   <div class="page">
-    <h1 class="page-title">About</h1>
+    <h1 class="title">About</h1>
 
-    <div class="prose" style="max-width: var(--read)">
+    <div class="prose about">
       <p>
         I'm Ramjan.
       </p>
@@ -30,7 +30,12 @@ import Base from '../layouts/Base.astro';
       </p>
       <p>
         If something here interests you, reach me at <a href="mailto:ramjankhandelwal7@gmail.com">ramjankhandelwal7@gmail.com</a>.
+        I'm open to ML engineer, AI engineer, and forward deployed engineer roles.
       </p>
     </div>
   </div>
 </Base>
+
+<style>
+  .about { max-width: var(--read); margin-top: 2.4rem; }
+</style>

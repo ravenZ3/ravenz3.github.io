@@ -1,0 +1,34 @@
+---
+// A Blue Morpho painted by scripts/butterfly.py. It opens its wings once, then stays still.
+---
+<div class="butterfly" id="butterfly" aria-hidden="true">
+  <img class="wing left" src="/images/butterfly/wing.webp" alt="" width="612" height="900" decoding="sync" />
+  <img class="wing" src="/images/butterfly/wing.webp" alt="" width="612" height="900" decoding="sync" />
+  <img class="body" src="/images/butterfly/body.webp" alt="" width="300" height="450" decoding="sync" />
+</div>
+
+<style is:global>
+  .butterfly {
+    --size: 300px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: calc(var(--size) * 0.735);
+    margin: calc(var(--size) * -0.36) 0 0 calc(var(--size) * -0.5);
+    transform: rotate(16deg);
+    perspective: calc(var(--size) * 3);
+    filter: drop-shadow(7px 13px 9px rgba(60, 45, 25, 0.24));
+    pointer-events: none;
+  }
+  .butterfly .wing { position: absolute; top: 0; left: 50%; width: 50%; height: auto; transform-origin: 2% 50%; transform: translateX(-2%) rotateY(-14deg); }
+  .butterfly .left { transform-origin: 0 50%; transform: scaleX(-1) translateX(-2%) rotateY(-14deg); }
+  .butterfly .body { position: absolute; left: 50%; top: 50%; width: 24.5%; height: auto; transform: translate(-50%, -49.4%); }
+
+  .first-visit .butterfly { animation: settle 1.1s 0.5s both; }
+  .first-visit .butterfly .wing { animation: open-right 2.6s 0.7s cubic-bezier(0.35, 0.05, 0.25, 1) both; }
+  .first-visit .butterfly .left { animation-name: open-left; }
+  @keyframes settle { from { opacity: 0; } }
+  @keyframes open-right { from { transform: translateX(-2%) rotateY(-74deg); filter: brightness(0.62); } to { filter: brightness(1); } }
+  @keyframes open-left { from { transform: scaleX(-1) translateX(-2%) rotateY(-74deg); filter: brightness(0.62); } to { filter: brightness(1); } }
+</style>

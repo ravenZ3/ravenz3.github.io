@@ -1,0 +1,52 @@
+---
+// The Writing block: a heading, tabs by kind, and every public note as a card.
+import NoteCards from './NoteCards.astro';
+import { getAllNotes, byNewest } from '../lib/garden';
+
+interface Props { heading?: 'h1' | 'h2' }
+const { heading: Heading = 'h2' } = Astro.props;
+
+const notes = (await getAllNotes()).filter(n => n.collection !== 'projects').sort(byNewest);
+const tabs = [
+  { kind: 'papers', label: 'Papers' },
+  { kind: 'reflections', label: 'Essays' },
+  { kind: 'literary', label: 'Prose' },
+  { kind: 'finance', label: 'Finance' },
+].filter(t => notes.some(n => n.collection === t.kind));
+---
+<div class="bar">
+  <Heading class="title" id="writing-title">Writing</Heading>
+  <div class="tabs" role="group" aria-label="Show">
+    <button type="button" aria-pressed="true" data-kind="">Everything</button>
+    {tabs.map(t => <button type="button" aria-pressed="false" data-kind={t.kind}>{t.label}</button>)}
+  </div>
+</div>
+<div id="writing-cards"><NoteCards notes={notes} /></div>
+
+<style>
+  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2.2rem; }
+  .title { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.3rem 1.55rem; }
+  button {
+    padding: 0.25rem 0;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: none;
+    color: var(--soft);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  button:hover { color: var(--ink); }
+  button[aria-pressed='true'] { border-color: var(--chalk); color: var(--ink); }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  const cards = document.querySelectorAll<HTMLElement>('#writing-cards li');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const kind = button.dataset.kind;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    cards.forEach(c => { c.hidden = !!kind && c.dataset.kind !== kind; });
+  }));
+</script>

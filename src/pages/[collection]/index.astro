@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import NoteRows from '../../components/NoteRows.astro';
-import { getAllNotes, COLLECTIONS, COLLECTION_LABEL, COLLECTION_DESC } from '../../lib/garden';
+import NoteCards from '../../components/NoteCards.astro';
+import { getAllNotes, byNewest, COLLECTIONS, COLLECTION_LABEL, COLLECTION_DESC } from '../../lib/garden';
 import type { GardenCollection } from '../../lib/garden';
 
 export async function getStaticPaths() {
@@ -12,16 +12,16 @@ export async function getStaticPaths() {
 const { collection } = Astro.params as { collection: GardenCollection };
 const notes = (await getAllNotes())
   .filter(n => n.collection === collection)
-  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+  .sort(byNewest);
 const label = COLLECTION_LABEL[collection];
 ---
 <Base title={label} description={COLLECTION_DESC[collection]} activeNav="writing">
   <div class="page">
-    <h1 class="page-title">{label}</h1>
-    <p class="page-lead">{COLLECTION_DESC[collection]}</p>
+    <h1 class="title">{label}</h1>
+    <p class="lead">{COLLECTION_DESC[collection]}</p>
     {notes.length > 0
-      ? <NoteRows notes={notes} />
-      : <p class="page-lead">Nothing published here yet.</p>}
-    <p class="page-more" style="margin-top:2rem"><a href="/writing">All writing</a></p>
+      ? <NoteCards notes={notes} />
+      : <p class="lead">Nothing published here yet.</p>}
+    <p class="after"><a class="link" href="/writing">All writing</a></p>
   </div>
 </Base>

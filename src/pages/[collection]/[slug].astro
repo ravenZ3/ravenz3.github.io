@@ -8,14 +8,8 @@ export async function getStaticPaths() {
     buildBacklinkIndex(),
   ]);
 
-  // Sort notes by date descending (newest first)
-  const sortedNotes = [...notes].sort((a, b) => {
-    const da = a.data.date?.getTime() ?? 0;
-    const db = b.data.date?.getTime() ?? 0;
-    return db - da;
-  });
 
-  return sortedNotes.map(note => {
+  return notes.map(note => {
     return {
       params: { collection: note.collection, slug: note.slug },
       props: {

@@ -90,11 +90,7 @@
 
       column.appendChild(sidenote);
 
-      // Update lastBottom after layout — use a rAF to measure rendered height
-      requestAnimationFrame(() => {
-        const snRect = sidenote.getBoundingClientRect();
-        lastBottom = Math.max(lastBottom, topPx + sidenote.offsetHeight + 4);
-      });
+      lastBottom = topPx + sidenote.offsetHeight;
     });
 
     // Hide the original footnote section on wide screens

@@ -94,3 +94,12 @@ export const COLLECTION_DESC: Record<GardenCollection, string> = {
   finance: 'Notes on money and markets.',
   projects: 'Things I have built.',
 };
+
+export const byNewest = (a: GardenNote, b: GardenNote) =>
+  (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
+
+// Minutes to read a note, from its real word count (display math and HTML left out).
+export function readingMinutes(body: string): number {
+  const words = body.replace(/\$\$[\s\S]*?\$\$|<[^>]+>/g, ' ').match(/[\p{L}\p{N}_]+/gu) ?? [];
+  return Math.max(1, Math.round(words.length / 220));
+}

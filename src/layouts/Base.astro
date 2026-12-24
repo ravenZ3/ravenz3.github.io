@@ -1,4 +1,7 @@
 ---
+import { contacts } from '../data/contact';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -11,9 +14,9 @@ interface Props {
 }
 
 const { title, description, activeNav, canonicalUrl, ogType, publishedTime, modifiedTime, tags } = Astro.props;
-const siteName = 'ravenZ3';
-const pageTitle = title === siteName ? siteName : `${title} · ${siteName}`;
-const defaultDesc = 'Ramjan Khandelwal: software engineer building backend systems and ML tooling. Projects, benchmarks, and writing.';
+const siteName = 'Ramjan Khandelwal';
+const pageTitle = title.startsWith(siteName) ? title : `${title} · ${siteName}`;
+const defaultDesc = 'Independent AI research by Ramjan Khandelwal: ML papers implemented from scratch, projects, and writing.';
 const siteUrl = 'https://ravenz3.github.io';
 const resolvedCanonical = canonicalUrl ?? Astro.url.href;
 const resolvedDesc = description ?? defaultDesc;
@@ -32,11 +35,11 @@ const websiteJsonLd = {
 };
 
 const navItems = [
-  { label: 'Home',         href: '/' },
-  { label: 'Projects',     href: '/projects' },
-  { label: 'Writing',      href: '/writing' },
-  { label: 'About',        href: '/about' },
+  { label: 'Writing',  href: '/#writing' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About',    href: '/about' },
 ];
+const links = contacts.filter(c => c.href);
 ---
 <!doctype html>
 <html lang="en">
@@ -59,9 +62,13 @@ const navItems = [
   {ogType === 'article' && tags?.map(tag => <meta property="article:tag" content={tag} />)}
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={resolvedDesc} />
+  <meta property="og:image" content={`${siteUrl}/images/share.jpg`} />
+  <meta property="og:image:alt" content="Independent AI research, beside a blue Morpho butterfly" />
+  <meta name="theme-color" content="#e9ece3" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
 
   <!-- JSON-LD: WebSite -->
   <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
@@ -69,81 +76,33 @@ const navItems = [
   <!-- Per-page head injection -->
   <slot name="head" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Serif:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <!-- Apply saved theme before paint to avoid flash -->
-  <script is:inline>
-    (function() {
-      var t = null; try { t = localStorage.getItem('rz-theme'); } catch (e) {}
-      if (t) document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
-  <style is:global>
-    @import '../styles/global.css';
-  </style>
+  <!-- Gambetta and Switzer are served by Fontshare; their licence does not allow keeping the files in a public repo -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500&display=swap" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="site-header-inner">
-      <nav class="site-nav" aria-label="Main">
-        {navItems.map(item => (
-          <a
-            href={item.href}
-            {...(activeNav === item.label.toLowerCase() ? { 'data-active': '', 'aria-current': 'page' } : {})}
-          >
-            {item.label}
-          </a>
-        ))}
-        <a href="https://github.com/ravenZ3" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <button class="nav-theme" id="nav-theme" type="button" aria-label="Switch theme" data-tip="Brightness setting: 10%. Raise it?">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-    </div>
+    <a class="site-name" href="/">Ramjan Khandelwal</a>
+    <nav class="site-nav" aria-label="Main">
+      {navItems.map(item => (
+        <a href={item.href} aria-current={activeNav === item.label.toLowerCase() ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
   </header>
-  <script is:inline>
-    (function () {
-      var btn = document.getElementById('nav-theme');
-      if (!btn) return;
-      var root = document.documentElement;
-      function current() {
-        return root.getAttribute('data-theme') ||
-          (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      }
-      // TARS-style tooltip: the setting reads like one of his dials.
-      function label() {
-        var dark = current() === 'dark';
-        btn.setAttribute('data-tip', dark ? 'Brightness setting: 10%. Raise it?' : 'Brightness setting: 100%. Lower it?');
-        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      }
-      label();
-      btn.addEventListener('click', function () {
-        var next = current() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('rz-theme', next); } catch (e) {}
-        label();
-      });
-    })();
-  </script>
 
-  <main class="site-main">
+  <main id="main">
     <slot />
   </main>
 
   <footer class="site-footer">
-    <div class="site-footer-inner">
-      <span class="footer-name"><img class="footer-cat" src="/images/mascots/cat-sleeping.gif" alt="" width="500" height="417" />Ramjan Khandelwal</span>
-      <nav aria-label="Footer">
-        <a href="mailto:ramjankhandelwal7@gmail.com">Email</a>
-        <a href="https://github.com/ravenZ3" target="_blank" rel="noopener">GitHub</a>
-        <a href="/tags">Tags</a>
-      </nav>
-    </div>
+    <span>Ramjan Khandelwal</span>
+    <ul>
+      {links.map(c => <li><a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{c.label}</a></li>)}
+      <li><a href="/tags">Tags</a></li>
+    </ul>
   </footer>
-
-
 </body>
 </html>

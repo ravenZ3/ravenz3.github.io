@@ -1,11 +1,9 @@
-// Projects shown on the home page and /projects.
+// Projects shown on /projects.
 // `result` is the one line an interviewer should remember: a measured or concrete outcome.
 
 export interface Project {
   slug: string;
   name: string;
-  tagline: string; // one short line for the home page tile
-  cover: string;   // home tile cover: an image path, or 'bench' / 'verdict' for drawn ones
   summary: string;
   result: string;
   details: string[];
@@ -21,8 +19,6 @@ export const featured: Project[] = [
   {
     slug: 'agentic-rag-eval-harness',
     name: 'Agentic RAG eval harness',
-    tagline: 'Scores how an agent reached its answer, not just the answer, and blocks PRs that regress.',
-    cover: 'verdict',
     summary:
       'Evaluation and CI regression gate for a LangGraph retrieval agent. It scores the final answer, the path the agent took to get there, and runs a cross-provider LLM judge.',
     result:
@@ -39,8 +35,6 @@ export const featured: Project[] = [
   {
     slug: 'repsheet',
     name: 'RepSheet',
-    tagline: 'Spaced repetition for LeetCode and Codeforces, with a browser extension that logs solves.',
-    cover: '/images/projects/cover-repsheet.jpg',
     summary:
       'Spaced repetition for competitive programming. It tracks the problems you solve on LeetCode and Codeforces and tells you which ones to re-solve today, before you forget the trick.',
     result:
@@ -72,8 +66,6 @@ export const featured: Project[] = [
   {
     slug: 'pixel-flow',
     name: 'Pixel Flow',
-    tagline: 'Describe a look in words; an LLM agent builds an image-editing graph you can rerun.',
-    cover: '/images/projects/cover-pixelflow.jpg',
     summary:
       'A node-based image editor that runs in the browser. You describe a look in plain words and an LLM agent builds the editing pipeline as a graph you can inspect and rerun.',
     result:
@@ -90,8 +82,6 @@ export const featured: Project[] = [
   {
     slug: 'rediscpp',
     name: 'redisCpp',
-    tagline: 'A Redis server in C++23. 11.6k req/s at 1,000 idle connections, where select() manages 1.8k.',
-    cover: 'bench',
     summary:
       'A Redis-compatible server written from scratch in C++23. It speaks RESP2, so redis-cli and redis-benchmark work against it unchanged.',
     result:
@@ -109,8 +99,6 @@ export const featured: Project[] = [
   {
     slug: 'drop',
     name: 'drop',
-    tagline: 'Browser-to-browser file transfer over WebRTC. No server ever sees the file.',
-    cover: '/images/projects/cover-drop.jpg',
     summary:
       'Browser-to-browser file transfer. No upload, no login, and no server ever sees the file.',
     result:
