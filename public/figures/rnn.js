@@ -41,7 +41,8 @@ function run(gamma) {
 // ---- drawing helpers ----
 const css = getComputedStyle(document.documentElement);
 const ink = n => css.getPropertyValue('--' + n).trim();
-const BLUE = '#1c62ad';
+const BLUE = '#2563c9', CORAL = '#ee7650';
+const WING = [[118, 84, 200], [44, 99, 212], [38, 152, 222], [36, 178, 168]]; // violet to teal, across the threads
 const svg = (name, attrs, parent, text) => {
   const e = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -60,8 +61,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 const mix = (a, b, t) => a + (b - a) * t;
 const shade = v => {
-  const t = Math.min(1, Math.abs(v) * 1.1), to = v < 0 ? [168, 63, 26] : [28, 98, 173];
-  return `rgb(${[243, 244, 237].map((c, i) => Math.round(mix(c, to[i], t)))})`;
+  const t = Math.min(1, Math.abs(v) * 1.1), to = v < 0 ? [238, 112, 74] : [36, 104, 214];
+  return `rgb(${[250, 243, 228].map((c, i) => Math.round(mix(c, to[i], t)))})`;
+};
+const wing = t => {
+  const u = clamp(t) * (WING.length - 1), i = Math.min(WING.length - 2, Math.floor(u));
+  return `rgb(${WING[i].map((c, k) => Math.round(mix(c, WING[i + 1][k], u - i)))})`;
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -95,9 +100,9 @@ function read(root) {
     g = { gap, cell, bw: cell + Math.min(26, gap * 0.36), bh: H * cell + 20, top: 6, at: i => gap * (i + 0.5) };
     g.mid = g.top + g.bh / 2; g.xy = g.top + g.bh + 46; g.wy = g.xy + 34;
     s.setAttribute('viewBox', `0 0 ${w} ${g.wy + 12}`); s.replaceChildren();
-    const cells = (n, flat, line = 0.7) => {
+    const cells = (n, flat, line = 0.5) => {
       const e = svg('g', {}, s);
-      e.cells = Array.from({ length: n }, (_, k) => svg('rect', { x: flat ? (k - n / 2) * cell : -cell / 2, y: flat ? -cell / 2 : (k - n / 2) * cell, width: cell, height: cell, stroke: ink('sepia'), 'stroke-width': line }, e));
+      e.cells = Array.from({ length: n }, (_, k) => svg('rect', { x: flat ? (k - n / 2) * cell : -cell / 2, y: flat ? -cell / 2 : (k - n / 2) * cell, width: cell - 1.4, height: cell - 1.4, rx: cell * 0.22, stroke: '#8d7f6b', 'stroke-width': line }, e));
       return e;
     };
     col = WORDS.map((word, i) => {
@@ -121,7 +126,8 @@ function read(root) {
       const now = k === i, seen = k <= i;
       c.word.style.opacity = c.x.style.opacity = seen ? 1 : 0.3;
       c.box.style.opacity = seen ? 1 : 0.35;
-      c.box.setAttribute('stroke-width', now && q > 0.3 && q < 0.75 ? 2.4 : 1.2);
+      const busy = now && q > 0.3 && q < 0.75;
+      c.box.setAttribute('stroke-width', busy ? 2.2 : 1.2); c.box.setAttribute('stroke', busy ? BLUE : ink('sepia'));
       for (const line of [c.link, c.stem]) line?.setAttribute('stroke-dashoffset', k < i ? 0 : now ? 1 - go : 1);
       c.h.cells.forEach((r, n) => { // each number is rewritten a moment after the one above it
         const t = k < i ? 1 : now ? ease((q - 0.38 - n * 0.03) / 0.2) : 0;
@@ -171,7 +177,7 @@ function read(root) {
 
 // ---- figure 2: fading ----
 function fade(root) {
-  const s = svg('svg', { role: 'img', 'aria-label': 'A blue band starts at the word cats and changes thickness with each later step, showing how much of the reaction to it is left' }, root);
+  const s = svg('svg', { role: 'img', 'aria-label': 'Threads start at the word cats and peel away with each later step, showing how much of the reaction to it is left' }, root);
   const say = html('p', 'say', root), ctl = html('div', 'ctl', root), label = html('label', '', ctl);
   html('span', '', label).innerHTML = 'Strength of W<sub>hh</sub>, γ<sub>w</sub>';
   const slider = Object.assign(document.createElement('input'), { type: 'range', min: 0.3, max: 1.8, step: 0.05, value: 0.9 });
@@ -182,7 +188,7 @@ function fade(root) {
   function draw() {
     const gamma = +slider.value, { left } = run(gamma);
     const w = root.clientWidth, gap = w / N, at = i => gap * (i + 0.5);
-    const full = Math.min(64, gap * 0.8), mid = 78, bw = Math.min(46, gap * 0.62), bh = 130, base = mid + bh / 2, wy = base + 52;
+    const full = Math.min(78, gap * 1.15), mid = 78, bw = Math.min(46, gap * 0.62), bh = 130, base = mid + bh / 2, wy = base + 52;
     s.setAttribute('viewBox', `0 0 ${w} ${wy + 40}`); s.replaceChildren();
     const id = 'c' + Math.random().toString(36).slice(2), clip = svg('clipPath', { id }, svg('defs', {}, s));
     svg('rect', { x: 0, y: mid - bh / 2 - 8, width: grown && at(SRC) - bw / 2 + (w - at(SRC) + bw / 2) * grown, height: bh + 90 }, clip);
@@ -195,25 +201,43 @@ function fade(root) {
       if (i === SRC) t.style.fill = BLUE;
     });
 
-    const ends = [], half = v => Math.max(0.6, v * full / 2);
-    for (let i = SRC; i < N; i++) ends.push([at(i), half(left[i])]);
-    ends.push([w, half(left[N - 1])]);
-    const edge = (pts, sign) => pts.slice(1).map(([x, y], i) => {
-      const [a, b] = pts[i], m = (a + x) / 2;
-      return `C${m} ${mid + sign * b} ${m} ${mid + sign * y} ${x} ${mid + sign * y}`;
-    }).join('');
-    const g = svg('g', { 'clip-path': `url(#${id})` }, s), [x0, y0] = ends[0], back = [...ends].reverse();
-    svg('path', { d: `M${x0} ${mid - y0}${edge(ends, -1)}L${w} ${mid + back[0][1]}${edge(back, 1)}C${x0 - bw * 0.42} ${mid + y0} ${x0 - bw * 0.42} ${mid - y0} ${x0} ${mid - y0}Z`, fill: BLUE, opacity: 0.88 }, g);
-    svg('path', { d: `M${at(SRC)} ${mid + y0 - 1}V${wy - 22}`, stroke: BLUE, 'stroke-width': 3 }, s);
+    // 40 threads are 100%. Extra ones join when the reaction grows, the outermost peel off when it shrinks
+    const PER = 40, pitch = full / PER, y0 = wy - 21, x0 = at(SRC), g = svg('g', { 'clip-path': `url(#${id})`, fill: 'none', 'stroke-width': Math.max(0.8, pitch * 0.62), 'stroke-linecap': 'round' }, s);
+    const count = i => Math.min(Math.round(left[i] * PER), Math.floor((bh - 6) / pitch)), most = Math.max(...left.map((_, i) => count(i)));
+    let made = 0;
+    const blend = (i, from, stops) => { // a gradient across one gap: [offset, color, opacity]...
+      const lg = svg('linearGradient', { id: `${id}g${++made}`, gradientUnits: 'userSpaceOnUse', x1: from, x2: at(i + 1), y1: 0, y2: 0 }, s.querySelector('defs'));
+      for (const [offset, c, o] of stops) svg('stop', { offset, 'stop-color': c, 'stop-opacity': o }, lg);
+      return `url(#${id}g${made})`;
+    };
+    for (let k = 0; k < most; k++) {
+      const off = (k % 2 ? 1 : -1) * (Math.floor(k / 2) + 0.5) * pitch, color = wing(0.5 + off / full);
+      const y = i => mid + off + Math.sin(i * 1.7 + k * 0.35) * pitch * 0.5; // a little slack, so they read as threads
+      let d = '';
+      if (k < count(SRC)) d = `M${x0 + off * 0.12} ${y0}C${x0 + off * 0.12} ${mid + bh * 0.3} ${x0 + gap * 0.02} ${y(SRC)} ${x0 + gap * 0.45} ${y(SRC)}`;
+      for (let i = SRC; i < N; i++) {
+        const here = k < count(i), a = at(i) + (i === SRC ? gap * 0.45 : 0), b = i === N - 1 ? w : at(i + 1), m = (a + b) / 2;
+        if (i === N - 1) { if (here) d += `${d ? '' : `M${a} ${y(i)}`}L${w} ${y(i)}`; break; }
+        const next = k < count(i + 1);
+        if (here && next) d += `${d ? '' : `M${a} ${y(i)}`}C${m} ${y(i)} ${m} ${y(i + 1)} ${b} ${y(i + 1)}`;
+        else {
+          if (d) { svg('path', { d, stroke: color }, g); d = ''; }
+          const out = mid + Math.sign(off) * (Math.abs(off) + 9 + (k * 7 % 11));
+          if (here) svg('path', { d: `M${a} ${y(i)}C${m} ${y(i)} ${m} ${out} ${b} ${out + Math.sign(off) * 5}`, stroke: blend(i, a, [[0, color, 1], [0.35, CORAL, 0.95], [0.6, '#f6b04e', 0.6], [1, '#f6b04e', 0]]) }, g);
+          if (next) svg('path', { d: `M${a} ${mid + off * 0.6}C${m} ${mid + off * 0.6} ${m} ${y(i + 1)} ${b} ${y(i + 1)}`, stroke: blend(i, a, [[0, color, 0], [0.8, color, 1]]) }, g);
+        }
+      }
+      if (d) svg('path', { d, stroke: color }, g);
+    }
 
-    // the bound from the text, gamma^(t-k), as the band's largest possible top edge
+    // the bound from the text, gamma^(t-k)
     let d = '';
     for (let k = 0; k <= 60; k++) {
-      const u = k / 60 * (N - 1 - SRC), y = mid - half(gamma ** u);
+      const u = k / 60 * (N - 1 - SRC), y = mid - 3 - gamma ** u * full / 2;
       if (y < mid - bh / 2 - 6) break;
       d += `${k ? 'L' : 'M'}${at(SRC + u)} ${y}`;
     }
-    svg('path', { d, fill: 'none', stroke: ink('chalk'), 'stroke-width': 1.6, 'stroke-dasharray': '4 4' }, g);
+    svg('path', { d, fill: 'none', stroke: ink('chalk'), 'stroke-width': 1.4, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' }, svg('g', { 'clip-path': `url(#${id})` }, s));
 
     left.forEach((v, i) => {
       if (i < SRC) return;
@@ -223,7 +247,7 @@ function fade(root) {
     out.textContent = gamma.toFixed(2);
     const pc = v => v < 0.01 ? (v * 100).toFixed(1) : Math.round(v * 100), are = left[5];
     say.textContent = gamma <= 1 ? `“are” has to agree with “cats”, but only ${pc(are)}% of the reaction to it is left.`
-      : `The dashed bound keeps growing, but tanh holds the real signal back: ${pc(are)}% at “are”.`;
+      : `The dotted bound keeps growing, but tanh holds the real signal back: ${pc(are)}% at “are”.`;
   }
 
   slider.oninput = () => { grown = 1; draw(); };

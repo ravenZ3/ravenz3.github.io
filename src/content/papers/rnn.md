@@ -47,7 +47,7 @@ $$
 
 <figure>
 <div data-rnn="read"></div>
-<figcaption>A small RNN reading a sentence. Blue is positive, red is negative. The weights are random and the same at every step.</figcaption>
+<figcaption>A small RNN reading a sentence. Blue is positive, orange is negative. The weights are random and the same at every step.</figcaption>
 </figure>
 
 This new hidden state $h_t$ is passed forward to the next iteration step. If we want a prediction at step $t$, we pass $h_t$ through an output layer:
@@ -105,7 +105,7 @@ When backpropagating across a long sequence (say $T = 50$), you multiply $W_{hh}
 
 <figure>
 <div data-rnn="fade"></div>
-<figcaption>The blue band is how strongly each state still reacts to “cats”, compared with the step that read it. The dashed line is the bound worked out below, where γ<sub>w</sub> is the largest singular value of W<sub>hh</sub>. Computed live from the same small RNN.</figcaption>
+<figcaption>The threads are how strongly each state still reacts to “cats”, compared with the step that read it. The dotted line is the bound worked out below, where γ<sub>w</sub> is the largest singular value of W<sub>hh</sub>. Computed live from the same small RNN.</figcaption>
 </figure>
 
 <script type="module" src="/figures/rnn.js"></script>
