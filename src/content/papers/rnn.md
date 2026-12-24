@@ -45,6 +45,11 @@ $$
 h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)
 $$
 
+<figure>
+<div data-rnn="read"></div>
+<figcaption>A small RNN reading a sentence. Blue is positive, red is negative. The weights are random and the same at every step.</figcaption>
+</figure>
+
 This new hidden state $h_t$ is passed forward to the next iteration step. If we want a prediction at step $t$, we pass $h_t$ through an output layer:
 
 $$
@@ -97,6 +102,13 @@ $$
 $$
 
 When backpropagating across a long sequence (say $T = 50$), you multiply $W_{hh}$ by itself 50 times:Vanishing Gradient: If the largest singular value of $W_{hh}$ is less than 1 (or because $\tanh'$ derivatives are $\le 1$), multiplying these matrices repeatedly causes the gradient to decay exponentially toward zero. Steps far in the past receive zero gradient update. The model forgets long-term context.Exploding Gradient: If the singular values of $W_{hh}$ are greater than 1, the product explodes exponentially toward infinity, producing NaN or wildly unstable training steps.
+
+<figure>
+<div data-rnn="fade"></div>
+<figcaption>The blue band is how strongly each state still reacts to “cats”, compared with the step that read it. The dashed line is the bound worked out below, where γ<sub>w</sub> is the largest singular value of W<sub>hh</sub>. Computed live from the same small RNN.</figcaption>
+</figure>
+
+<script type="module" src="/figures/rnn.js"></script>
 
 ## The Math behind Gradient Explosion
 
