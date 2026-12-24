@@ -1,5 +1,5 @@
 ---
-// A Blue Morpho painted by scripts/butterfly.py. It flaps twice, then stays still.
+// A Blue Morpho painted by scripts/butterfly.py. It starts open, closes once, opens again, then stays still.
 ---
 <div class="butterfly" id="butterfly" aria-hidden="true">
   <img class="wing left" src="/images/butterfly/wing.webp" alt="" width="612" height="900" decoding="sync" />
@@ -26,19 +26,19 @@
   .butterfly .body { position: absolute; left: 50%; top: 50%; width: 24.5%; height: auto; transform: translate(-50%, -49.4%); }
 
   .first-visit .butterfly { animation: settle 1.1s 0.5s both; }
-  .first-visit .butterfly .wing { animation: flap-right 2.8s 0.7s cubic-bezier(0.4, 0, 0.3, 1) both; }
+  .first-visit .butterfly .wing { animation: flap-right 2.4s 1.2s ease-in-out both; }
   .first-visit .butterfly .left { animation-name: flap-left; }
   @keyframes settle { from { opacity: 0; } }
   @keyframes flap-right {
-    0% { transform: translateX(-2%) rotateY(-74deg); filter: brightness(0.62); }
-    30% { transform: translateX(-2%) rotateY(-8deg); filter: brightness(1); }
-    58% { transform: translateX(-2%) rotateY(-66deg); filter: brightness(0.68); }
+    0% { transform: translateX(-2%) rotateY(-14deg); filter: brightness(1); }
+    42% { transform: translateX(-2%) rotateY(-70deg); filter: brightness(0.65); }
+    84% { transform: translateX(-2%) rotateY(-9deg); filter: brightness(1); }
     100% { transform: translateX(-2%) rotateY(-14deg); filter: brightness(1); }
   }
   @keyframes flap-left {
-    0% { transform: scaleX(-1) translateX(-2%) rotateY(-74deg); filter: brightness(0.62); }
-    30% { transform: scaleX(-1) translateX(-2%) rotateY(-8deg); filter: brightness(1); }
-    58% { transform: scaleX(-1) translateX(-2%) rotateY(-66deg); filter: brightness(0.68); }
+    0% { transform: scaleX(-1) translateX(-2%) rotateY(-14deg); filter: brightness(1); }
+    42% { transform: scaleX(-1) translateX(-2%) rotateY(-70deg); filter: brightness(0.65); }
+    84% { transform: scaleX(-1) translateX(-2%) rotateY(-9deg); filter: brightness(1); }
     100% { transform: scaleX(-1) translateX(-2%) rotateY(-14deg); filter: brightness(1); }
   }
 </style>
